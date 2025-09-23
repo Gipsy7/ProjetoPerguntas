@@ -19,17 +19,24 @@ class _PerguntaAppState extends State<PerguntaApp>{
     final List<Map<String, Object>> perguntas = [
       {
         'texto': 'Qual é a sua cor favorita?',
-        'respostas': ['Azul', 'Verde', 'Vermelho']
+        'respostas': ['Azul', 'Verde', 'Vermelho', 'Preto']
       },
       {
         'texto': 'Qual é o seu animal favorito?',
-        'respostas': ['Cachorro', 'Gato', 'Pássaro']
+        'respostas': ['Cachorro', 'Gato', 'Pássaro', 'Peixe']
       },
       {
         'texto': 'Qual é o seu instrutor favorito?',
-        'respostas': ['João', 'Maria', 'Pedro']
+        'respostas': ['João', 'Maria', 'Pedro', 'Ana']
       }
     ];
+
+    List<String> respostas = perguntas[_perguntaSelecionada]['respostas'] as List<String>;
+    List<Widget> widgets = respostas.map((t) => Resposta(t, onSelect: _responder)).toList();
+
+    // for(var textoResp in respostas){
+    //   widgets.add(Resposta(textoResp, onSelect: _responder));
+    // }
 
     return MaterialApp(
       home: Scaffold(
@@ -38,10 +45,8 @@ class _PerguntaAppState extends State<PerguntaApp>{
           ),
           body: Column(
             children: <Widget>[
-              Questao(perguntas[_perguntaSelecionada]),
-              Resposta('Resposta 1', onSelect: _responder),
-              Resposta('Resposta 2', onSelect: _responder),
-              Resposta('Resposta 3', onSelect: _responder),
+              Questao(perguntas[_perguntaSelecionada]['texto'] as String),
+              ...widgets,
             ],
           ),
       ),
