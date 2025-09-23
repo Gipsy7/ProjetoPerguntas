@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:projeto_perguntas/resposta.dart';
 import './questao.dart';
+import './resultado.dart';
 
 main() => runApp(PerguntaApp());
 
@@ -49,13 +50,14 @@ class _PerguntaAppState extends State<PerguntaApp>{
       home: Scaffold(
         appBar: AppBar(
           title: Text('Perguntas'),
+          centerTitle: true,
           ),
           body: temPerguntaSelecionada ? Column(
             children: <Widget>[
               Questao(_perguntas[_perguntaSelecionada]['texto'] as String),
               ...widgets,
             ],
-          ) : Center(child: Text('Parabéns!', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),),),
+          ) : Resultado('Parabéns!'),
       ),
     );
   }
