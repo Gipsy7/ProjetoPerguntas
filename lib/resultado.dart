@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 class Resultado extends StatelessWidget {
   final int pontos;
+  final void Function()? onReiniciar;
 
-  Resultado(this.pontos);
+  Resultado(this.pontos, {this.onReiniciar});
 
   String get texto {
     if (pontos <= 30) {
@@ -19,6 +20,18 @@ class Resultado extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text(texto, style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),),);
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Center(child: Text(texto, style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),),),
+        ElevatedButton(
+          onPressed: onReiniciar,
+          style: ElevatedButton.styleFrom(textStyle: TextStyle(color: Colors.white, fontSize: 20),
+            foregroundColor: Colors.white,
+            backgroundColor: Colors.blue,),  
+          child: Text('Reiniciar'),
+        ),
+      ],
+    );
   }
 }

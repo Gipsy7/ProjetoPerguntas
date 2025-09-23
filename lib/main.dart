@@ -15,6 +15,13 @@ class _PerguntaAppState extends State<PerguntaApp>{
     });
   }
 
+  void _reiniciarQuestionario(){
+    setState(() {
+      _perguntaSelecionada = 0;
+      _pontosTotal = 0;
+    });
+  }
+
   bool get temPerguntaSelecionada{
     return _perguntaSelecionada < _perguntas.length;
   }
@@ -44,7 +51,7 @@ class _PerguntaAppState extends State<PerguntaApp>{
           centerTitle: true,
           backgroundColor: Colors.blue,
           ),
-          body: temPerguntaSelecionada ? Questionario(perguntas: _perguntas, perguntaSelecionada: _perguntaSelecionada, onResponder: _responder) : Resultado(_pontosTotal),
+          body: temPerguntaSelecionada ? Questionario(perguntas: _perguntas, perguntaSelecionada: _perguntaSelecionada, onResponder: _responder) : Resultado(_pontosTotal,onReiniciar: _reiniciarQuestionario,),
       ),
     );
   }

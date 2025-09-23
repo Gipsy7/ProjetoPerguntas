@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import './questao.dart';
 import 'package:projeto_perguntas/resposta.dart';
-import 'package:projeto_perguntas/resultado.dart';
 
 class Questionario extends StatelessWidget {
   final List<Map<String, Object>> perguntas;
