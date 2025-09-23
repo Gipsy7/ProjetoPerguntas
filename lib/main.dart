@@ -20,15 +20,15 @@ class _PerguntaAppState extends State<PerguntaApp>{
   final _perguntas = const [
       {
         'texto': 'Qual é a sua cor favorita?',
-        'respostas': ['Azul', 'Verde', 'Vermelho', 'Preto']
+        'respostas': [{'texto': 'Azul', 'nota': 10}, {'texto': 'Verde', 'nota': 20}, {'texto': 'Vermelho', 'nota': 30}, {'texto': 'Preto', 'nota': 40}]
       },
       {
         'texto': 'Qual é o seu animal favorito?',
-        'respostas': ['Cachorro', 'Gato', 'Pássaro', 'Peixe']
+        'respostas': [{'texto': 'Cachorro', 'nota': 10}, {'texto': 'Gato', 'nota': 20}, {'texto': 'Pássaro', 'nota': 30}, {'texto': 'Peixe', 'nota': 40}]
       },
       {
         'texto': 'Qual é o seu instrutor favorito?',
-        'respostas': ['João', 'Maria', 'Pedro', 'Ana']
+        'respostas': [{'texto': 'João', 'nota': 10}, {'texto': 'Maria', 'nota': 20}, {'texto': 'Pedro', 'nota': 30}, {'texto': 'Ana', 'nota': 40}]
       }
     ];
 

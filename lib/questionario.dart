@@ -17,8 +17,8 @@ class Questionario extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-      List<String> respostas = temPerguntaSelecionada ? perguntas[perguntaSelecionada]['respostas'] as List<String> : [];
-      List<Widget> widgets = respostas.map((t) => Resposta(t, onSelect: onResponder)).toList();
+      List<Map<String, Object>> respostas = temPerguntaSelecionada ? perguntas[perguntaSelecionada]['respostas'] as List<Map<String, Object>> : [];
+      List<Widget> widgets = respostas.map((resp) => Resposta(resp['texto'] as String, onSelect: onResponder)).toList();
 
     return Column(
             children: <Widget>[
