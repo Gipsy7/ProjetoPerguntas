@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import './questao.dart';
+import 'package:projeto_perguntas/resposta.dart';
+import 'package:projeto_perguntas/resultado.dart';
+
+class Questionario extends StatelessWidget {
+  final List<Map<String, Object>> perguntas;
+  final int perguntaSelecionada;
+  final void Function() onResponder;
+  final bool temPerguntaSelecionada;
+
+  Questionario({required this.perguntas, required this.perguntaSelecionada, required this.onResponder})
+      : temPerguntaSelecionada = perguntaSelecionada < perguntas.length;
+
+
+
+  @override
+  Widget build(BuildContext context) {
+
+      List<String> respostas = temPerguntaSelecionada ? perguntas[perguntaSelecionada]['respostas'] as List<String> : [];
+      List<Widget> widgets = respostas.map((t) => Resposta(t, onSelect: onResponder)).toList();
+
+    return Column(
+            children: <Widget>[
+              Questao(perguntas[perguntaSelecionada]['texto'] as String),
+              ...widgets,
+            ],
+          );
+  }
+}

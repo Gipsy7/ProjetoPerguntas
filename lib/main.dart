@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:projeto_perguntas/resposta.dart';
-import './questao.dart';
+import './questionario.dart';
 import './resultado.dart';
 
 main() => runApp(PerguntaApp());
@@ -9,11 +8,13 @@ class _PerguntaAppState extends State<PerguntaApp>{
   int _perguntaSelecionada = 0;
 
   void _responder(){
-    if(temPerguntaSelecionada){
       setState(() {
       _perguntaSelecionada++;
     });
-    }
+  }
+
+  bool get temPerguntaSelecionada{
+    return _perguntaSelecionada < _perguntas.length;
   }
 
   final _perguntas = const [
@@ -31,33 +32,17 @@ class _PerguntaAppState extends State<PerguntaApp>{
       }
     ];
 
-  bool get temPerguntaSelecionada{
-    return _perguntaSelecionada < _perguntas.length;
-  }
-
-
   @override
   Widget build(BuildContext context){
     
-    List<String> respostas = temPerguntaSelecionada ? _perguntas[_perguntaSelecionada]['respostas'] as List<String> : [];
-    List<Widget> widgets = respostas.map((t) => Resposta(t, onSelect: _responder)).toList();
-
-    // for(var textoResp in respostas){
-    //   widgets.add(Resposta(textoResp, onSelect: _responder));
-    // }
-
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
           title: Text('Perguntas'),
           centerTitle: true,
+          backgroundColor: Colors.blue,
           ),
-          body: temPerguntaSelecionada ? Column(
-            children: <Widget>[
-              Questao(_perguntas[_perguntaSelecionada]['texto'] as String),
-              ...widgets,
-            ],
-          ) : Resultado('Parabéns!'),
+          body: temPerguntaSelecionada ? Questionario(perguntas: _perguntas, perguntaSelecionada: _perguntaSelecionada, onResponder: _responder) : Resultado('Parabéns!'),
       ),
     );
   }
