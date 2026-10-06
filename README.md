@@ -1,16 +1,38 @@
-# projeto_perguntas
+# Projeto Perguntas
 
-A new Flutter project.
+Quiz em Flutter: o usuário responde a uma sequência de perguntas, cada resposta vale pontos e no fim aparece o resultado, com a opção de recomeçar.
 
-## Getting Started
+> Projeto de estudo (setembro/2025), meu primeiro app Flutter, feito para praticar widgets, estado e composição de componentes.
 
-This project is a starting point for a Flutter application.
+## Funcionalidades
 
-A few resources to get you started if this is your first Flutter project:
+- Perguntas com quatro respostas cada, definidas como lista de mapas (`texto` + `pontos`)
+- Soma da pontuação a cada resposta
+- Tela de resultado com mensagem conforme a pontuação
+- Botão para reiniciar o quiz
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Estrutura
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib/
+├── main.dart          Estado do quiz (pergunta atual e pontuação)
+├── questionario.dart  Exibe a pergunta e as respostas
+├── questao.dart       Texto da pergunta
+├── resposta.dart      Botão de resposta
+└── resultado.dart     Resultado final e reinício
+```
+
+## Tecnologias
+
+- Flutter (Dart 3.9), sem pacotes externos
+
+## Como executar
+
+```bash
+flutter pub get
+flutter run
+```
+
+---
+
+Feito por **Mikael Francisco** · [Portfólio](https://mikaelfrancisco.vercel.app) · [LinkedIn](https://www.linkedin.com/in/mikael-francisco-a4300b180)
